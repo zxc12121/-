@@ -1,0 +1,495 @@
+/* Стили для for.html */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #F2FAFC;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background: linear-gradient(180deg, #153D4B 0%, #0D2539 55%, #081B2C 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===== АУРЫ НА ФОНЕ ===== */
+.aura {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.aura-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(128, 224, 209, 0.6) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+    animation: auraFloat1 8s ease-in-out infinite;
+}
+
+.aura-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(92, 196, 181, 0.5) 0%, transparent 70%);
+    bottom: -80px;
+    right: -80px;
+    animation: auraFloat2 10s ease-in-out infinite;
+}
+
+.aura-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(128, 224, 209, 0.4) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: auraPulse 6s ease-in-out infinite;
+}
+
+.aura-4 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(160, 240, 227, 0.5) 0%, transparent 70%);
+    top: 30%;
+    right: -50px;
+    animation: auraFloat3 12s ease-in-out infinite;
+}
+
+.aura-5 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(128, 224, 209, 0.6) 0%, transparent 70%);
+    bottom: 20%;
+    left: -60px;
+    animation: auraFloat1 9s ease-in-out infinite reverse;
+}
+
+@keyframes auraFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    25% { transform: translate(40px, 30px) scale(1.1); opacity: 0.6; }
+    50% { transform: translate(20px, 60px) scale(1.2); opacity: 0.5; }
+    75% { transform: translate(-20px, 30px) scale(1.05); opacity: 0.4; }
+}
+
+@keyframes auraFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+    33% { transform: translate(-50px, -40px) scale(1.15); opacity: 0.55; }
+    66% { transform: translate(-30px, -70px) scale(1.25); opacity: 0.45; }
+}
+
+@keyframes auraFloat3 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    20% { transform: translate(-30px, 40px) scale(1.1); opacity: 0.5; }
+    40% { transform: translate(40px, 20px) scale(1.2); opacity: 0.6; }
+    60% { transform: translate(20px, -30px) scale(1.15); opacity: 0.45; }
+    80% { transform: translate(-40px, -20px) scale(1.05); opacity: 0.35; }
+}
+
+@keyframes auraPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.5; }
+}
+
+/* ===== АУРЫ ВОКРУГ ЭЛЕМЕНТОВ ===== */
+.aura-glow {
+    position: relative;
+}
+
+.aura-glow::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, #80E0D1, #5CC4B5, #80E0D1, #A0F0E3);
+    background-size: 400% 400%;
+    z-index: -1;
+    opacity: 0;
+    animation: auraGlowRotate 4s linear infinite;
+    transition: opacity 0.3s ease;
+}
+
+.aura-glow:hover::before {
+    opacity: 0.7;
+}
+
+.aura-glow::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, #80E0D1, #5CC4B5, #80E0D1, #A0F0E3);
+    background-size: 400% 400%;
+    z-index: -2;
+    filter: blur(20px);
+    opacity: 0;
+    animation: auraGlowRotate 4s linear infinite;
+    transition: opacity 0.3s ease;
+}
+
+.aura-glow:hover::after {
+    opacity: 0.4;
+}
+
+@keyframes auraGlowRotate {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== АУРА ДЛЯ ЗАГОЛОВКА ===== */
+.title-aura {
+    text-shadow:
+        0 0 20px rgba(128, 224, 209, 0.8),
+        0 0 40px rgba(128, 224, 209, 0.6),
+        0 0 60px rgba(128, 224, 209, 0.4),
+        0 0 80px rgba(128, 224, 209, 0.2);
+    animation: titleAuraPulse 3s ease-in-out infinite;
+}
+
+@keyframes titleAuraPulse {
+    0%, 100% {
+        text-shadow:
+            0 0 20px rgba(128, 224, 209, 0.8),
+            0 0 40px rgba(128, 224, 209, 0.6),
+            0 0 60px rgba(128, 224, 209, 0.4),
+            0 0 80px rgba(128, 224, 209, 0.2);
+    }
+    50% {
+        text-shadow:
+            0 0 30px rgba(128, 224, 209, 1),
+            0 0 60px rgba(128, 224, 209, 0.8),
+            0 0 90px rgba(128, 224, 209, 0.6),
+            0 0 120px rgba(128, 224, 209, 0.4);
+    }
+}
+
+/* ===== АУРА ДЛЯ КНОПОК ===== */
+.btn-aura {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-aura::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.btn-aura:hover::before {
+    opacity: 1;
+    animation: btnAuraRotate 2s linear infinite;
+}
+
+@keyframes btnAuraRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== АУРА ДЛЯ РЕЗУЛЬТАТОВ ===== */
+.results-aura {
+    box-shadow:
+        0 0 20px rgba(128, 224, 209, 0.3),
+        0 0 40px rgba(128, 224, 209, 0.2),
+        0 0 60px rgba(128, 224, 209, 0.1),
+        inset 0 0 20px rgba(128, 224, 209, 0.05);
+    animation: resultsAuraPulse 4s ease-in-out infinite;
+}
+
+@keyframes resultsAuraPulse {
+    0%, 100% {
+        box-shadow:
+            0 0 20px rgba(128, 224, 209, 0.3),
+            0 0 40px rgba(128, 224, 209, 0.2),
+            0 0 60px rgba(128, 224, 209, 0.1),
+            inset 0 0 20px rgba(128, 224, 209, 0.05);
+    }
+    50% {
+        box-shadow:
+            0 0 30px rgba(128, 224, 209, 0.5),
+            0 0 60px rgba(128, 224, 209, 0.3),
+            0 0 90px rgba(128, 224, 209, 0.15),
+            inset 0 0 30px rgba(128, 224, 209, 0.08);
+    }
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #80E0D1;
+    background: transparent;
+    border: 2px solid #80E0D1;
+    border-radius: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #80E0D1;
+    color: #081B2C;
+    transform: translateX(-4px);
+    box-shadow: 0 4px 16px rgba(128, 224, 209, 0.3);
+}
+
+h2 {
+    color: #80E0D1;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #365665;
+    padding-bottom: 10px;
+}
+
+h1 {
+    color: #80E0D1;
+    margin: 30px 0 15px;
+    font-size: 1.5rem;
+}
+
+h3 {
+    color: #80E0D1;
+    margin: 25px 0 15px;
+    font-size: 1.3rem;
+}
+
+h4 {
+    color: #80E0D1;
+    margin: 25px 0 15px;
+    font-size: 1.2rem;
+}
+
+/* ===== ФОРМА ГОЛОСОВАНИЯ ===== */
+.poll-form {
+    background: #153344;
+    padding: 30px;
+    border-radius: 24px;
+    border: 1px solid #365665;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.poll-form label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #1B3D50;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 2px solid transparent;
+}
+
+.poll-form label:hover {
+    color: #80E0D1;
+    border-color: #80E0D1;
+    transform: translateX(6px);
+}
+
+.poll-form input[type="radio"] {
+    accent-color: #80E0D1;
+    transform: scale(1.3);
+    cursor: pointer;
+}
+
+.submit-btn {
+    background: #80E0D1;
+    color: #081B2C;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: inherit;
+    margin-top: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(128, 224, 209, 0.3);
+    width: 100%;
+}
+
+.submit-btn:hover {
+    background: #A0F0E3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(128, 224, 209, 0.4);
+}
+
+.submit-btn:disabled {
+    background: #365665;
+    color: #888;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===== РЕЗУЛЬТАТЫ ===== */
+.results {
+    background: #153344;
+    border-radius: 24px;
+    border: 1px solid #365665;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.results h3 {
+    color: #80E0D1;
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.4rem;
+}
+
+.result-item {
+    margin-bottom: 18px;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.result-bar-bg {
+    width: 100%;
+    height: 28px;
+    background: #1B3D50;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.result-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #80E0D1, #5CC4B5);
+    border-radius: 14px;
+    transition: width 0.8s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #081B2C;
+    min-width: 0;
+}
+
+.total-votes {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #D0E0E6;
+}
+
+/* ===== УВЕДОМЛЕНИЯ ===== */
+.alert {
+    padding: 18px 22px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.alert-success {
+    background: rgba(128, 224, 209, 0.15);
+    border: 1px solid #80E0D1;
+    color: #80E0D1;
+}
+
+.alert-info {
+    background: rgba(54, 86, 101, 0.3);
+    border: 1px solid #365665;
+    color: #D0E0E6;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===== СПИСКИ ===== */
+ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+ul li {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #153344;
+    border-left: 4px solid #365665;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    color: #D0E0E6;
+}
+
+ul li:hover {
+    background: #1B3D50;
+    transform: translateX(5px);
+    border-left-color: #80E0D1;
+}
+
+/* ===== ССЫЛКА ===== */
+a {
+    display: inline-block;
+    color: #80E0D1;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: 2px solid #80E0D1;
+    border-radius: 25px;
+    margin: 10px 0;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    background: #80E0D1;
+    color: #081B2C;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(128, 224, 209, 0.4);
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .poll-form {
+        padding: 20px;
+    }
+
+    .poll-form label {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+    .submit-btn {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}

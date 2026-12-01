@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосование — Ямал</title>
+    <link rel="stylesheet" href="for.css">
+</head>
+<body>
+    <!-- Фоновые ауры -->
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+    <div class="aura aura-4"></div>
+    <div class="aura aura-5"></div>
+
+    <a href="index.html" class="back-btn">← Назад</a>
+    <h2 class="title-aura">🗳️ Что востребованнее на Ямале</h2>
+
+    <!-- Уведомление если уже проголосовал -->
+    <div id="already-voted" class="alert alert-info hidden">
+        ✅ Вы уже голосовали! Спасибо за ваше мнение.
+    </div>
+
+    <!-- Форма голосования -->
+    <div id="poll-form" class="poll-form aura-glow">
+        <h3 style="text-align:center; margin-bottom:20px; color:#80E0D1;">Выберите один вариант:</h3>
+        <label class="aura-glow"><input type="radio" name="poll" value="housing" required>🏠 Жильё</label>
+        <label class="aura-glow"><input type="radio" name="poll" value="transport">🚗 Автотранспорт</label>
+        <label class="aura-glow"><input type="radio" name="poll" value="money">💰 Денежные средства</label>
+        <label class="aura-glow"><input type="radio" name="poll" value="heat">🔥 Тепло</label>
+        <button type="button" class="submit-btn btn-aura" id="submit-btn">Отправить голос</button>
+    </div>
+
+    <!-- Результаты -->
+    <div id="results" class="results hidden results-aura">
+        <h3>📊 Результаты голосования</h3>
+        <div id="results-container"></div>
+        <div class="total-votes" id="total-votes"></div>
+    </div>
+
+    <!-- Информация -->
+    <h1>Если общество нуждается в жилище, то государство может:</h1>
+    <ul class="aura-glow">
+        <li>Прямое государственное строительство и распределение</li>
+        <li>Регулирование рынка и развитие инфраструктуры</li>
+    </ul>
+
+    <h2>Если жители Ямала нуждаются в автотранспорте, то государство:</h2>
+    <ul class="aura-glow">
+        <li>Ограничения и требования к автомобилям</li>
+        <li>Категории граждан, имеющие право на субсидию</li>
+    </ul>
+
+    <h3>Если жители Ямала нуждаются в денежных средствах, то государство предоставляет:</h3>
+    <ul class="aura-glow">
+        <li>Прямые денежные выплаты и пособия</li>
+        <li>Категории граждан</li>
+        <li>Социальный контракт</li>
+        <li>Компенсации и льготы — Например, как «Морошка» на Ямале</li>
+    </ul>
+    <a href="https://ek.yanao.ru/" target="_blank" rel="noopener noreferrer">Единая карта жителя Ямала «Морошка»</a>
+
+    <h4>Если жителям требуется тепло, то государство делает:</h4>
+    <ul class="aura-glow">
+        <li>Субсидии на оплату ЖКХ (субсидия на тепло)</li>
+        <li>Тёплые остановки</li>
+    </ul>
+
+    <script>
+        // ===== Голосование: один человек — один голос =====
+
+        const VOTE_KEY = 'yamal_poll_voted';
+        const RESULTS_KEY = 'yamal_poll_results';
+
+        const OPTIONS = {
+            housing:  { label: '🏠 Жильё',         votes: 0 },
+            transport:{ label: '🚗 Автотранспорт',  votes: 0 },
+            money:    { label: '💰 Денежные средства', votes: 0 },
+            heat:     { label: '🔥 Тепло',          votes: 0 }
+        };
+
+        // Отпечаток браузера
+        function getBrowserFingerprint() {
+            const data = [
+                navigator.userAgent,
+                navigator.language,
+                screen.width + 'x' + screen.height,
+                new Date().getTimezoneOffset(),
+                navigator.hardwareConcurrency || '',
+                navigator.deviceMemory ? navigator.deviceMemory + 'gb' : ''
+            ];
+            let hash = 0;
+            const str = data.join('|');
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return 'yamal_' + Math.abs(hash).toString(36);
+        }
+
+        // Загружаем результаты
+        function loadResults() {
+            const saved = localStorage.getItem(RESULTS_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                for (const key in OPTIONS) {
+                    OPTIONS[key].votes = parsed[key] !== undefined ? parsed[key] : 0;
+                }
+            }
+            return OPTIONS;
+        }
+
+        // Сохраняем результаты
+        function saveResults() {
+            const data = {};
+            for (const key in OPTIONS) {
+                data[key] = OPTIONS[key].votes;
+            }
+            localStorage.setItem(RESULTS_KEY, JSON.stringify(data));
+        }
+
+        // Проверяем голос
+        function hasVoted() {
+            const fingerprint = getBrowserFingerprint();
+            const votedData = localStorage.getItem(VOTE_KEY);
+            if (!votedData) return false;
+            const voted = JSON.parse(votedData);
+            return voted.fingerprint === fingerprint && voted.timestamp > Date.now() - (365 * 24 * 60 * 60 * 1000);
+        }
+
+        // Помечаем голос
+        function markAsVoted() {
+            const fingerprint = getBrowserFingerprint();
+            const data = {
+                fingerprint: fingerprint,
+                timestamp: Date.now()
+            };
+            localStorage.setItem(VOTE_KEY, JSON.stringify(data));
+        }
+
+        // Отображаем результаты
+        function displayResults() {
+            const resultsContainer = document.getElementById('results-container');
+            const totalVotesEl = document.getElementById('total-votes');
+            const resultsSection = document.getElementById('results');
+
+            let totalVotes = 0;
+            for (const key in OPTIONS) {
+                totalVotes += OPTIONS[key].votes;
+            }
+
+            if (totalVotes === 0) {
+                resultsContainer.innerHTML = '<p style="text-align:center; color:#D0E0E6;">Пока нет голосов. Будьте первым!</p>';
+                totalVotesEl.textContent = '';
+                resultsSection.classList.remove('hidden');
+                return;
+            }
+
+            let html = '';
+            for (const key in OPTIONS) {
+                const option = OPTIONS[key];
+                const percentage = totalVotes > 0 ? ((option.votes / totalVotes) * 100).toFixed(1) : 0;
+                html += `
+                    <div class="result-item">
+                        <div class="result-header">
+                            <span>${option.label}</span>
+                            <span></span>
+                        </div>
+                        <div class="result-bar-bg">
+                            <div class="result-bar" style="width: ${percentage}%">
+                                ${percentage >= 10 ? percentage + '%' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            resultsContainer.innerHTML = html;
+            resultsSection.classList.remove('hidden');
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadResults();
+            const submitBtn = document.getElementById('submit-btn');
+            const form = document.getElementById('poll-form');
+            const alreadyVotedAlert = document.getElementById('already-voted');
+
+            if (hasVoted()) {
+                form.classList.add('hidden');
+                alreadyVotedAlert.classList.remove('hidden');
+                displayResults();
+                return;
+            }
+
+            submitBtn.addEventListener('click', function() {
+                const selected = document.querySelector('input[name="poll"]:checked');
+
+                if (!selected) {
+                    alert('Пожалуйста, выберите один вариант!');
+                    return;
+                }
+
+                const choice = selected.value;
+                OPTIONS[choice].votes++;
+                saveResults();
+                markAsVoted();
+
+                form.classList.add('hidden');
+                alreadyVotedAlert.textContent = '✅ Ваш голос принят! Спасибо за ваше мнение.';
+                alreadyVotedAlert.classList.remove('hidden');
+                displayResults();
+            });
+
+            displayResults();
+        });
+    </script>
+</body>
+</html>

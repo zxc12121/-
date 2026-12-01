@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голосование — Что востребованнее на Ямале</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #153D4B 0%, #0D2539 55%, #081B2C 100%);
+            min-height: 100vh;
+            color: #F2FAFC;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== АУРЫ НА ФОНЕ ===== */
+        .aura {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .aura-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(128, 224, 209, 0.6) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            animation: auraFloat1 8s ease-in-out infinite;
+        }
+
+        .aura-2 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(92, 196, 181, 0.5) 0%, transparent 70%);
+            bottom: -80px;
+            right: -80px;
+            animation: auraFloat2 10s ease-in-out infinite;
+        }
+
+        .aura-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(128, 224, 209, 0.4) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: auraPulse 6s ease-in-out infinite;
+        }
+
+        .aura-4 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(160, 240, 227, 0.5) 0%, transparent 70%);
+            top: 30%;
+            right: -50px;
+            animation: auraFloat3 12s ease-in-out infinite;
+        }
+
+        .aura-5 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(128, 224, 209, 0.6) 0%, transparent 70%);
+            bottom: 20%;
+            left: -60px;
+            animation: auraFloat1 9s ease-in-out infinite reverse;
+        }
+
+        @keyframes auraFloat1 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            25% { transform: translate(40px, 30px) scale(1.1); opacity: 0.6; }
+            50% { transform: translate(20px, 60px) scale(1.2); opacity: 0.5; }
+            75% { transform: translate(-20px, 30px) scale(1.05); opacity: 0.4; }
+        }
+
+        @keyframes auraFloat2 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+            33% { transform: translate(-50px, -40px) scale(1.15); opacity: 0.55; }
+            66% { transform: translate(-30px, -70px) scale(1.25); opacity: 0.45; }
+        }
+
+        @keyframes auraFloat3 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+            20% { transform: translate(-30px, 40px) scale(1.1); opacity: 0.5; }
+            40% { transform: translate(40px, 20px) scale(1.2); opacity: 0.6; }
+            60% { transform: translate(20px, -30px) scale(1.15); opacity: 0.45; }
+            80% { transform: translate(-40px, -20px) scale(1.05); opacity: 0.35; }
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.5; }
+        }
+
+        /* ===== АУРЫ ВОКРУГ ЭЛЕМЕНТОВ ===== */
+        .aura-glow {
+            position: relative;
+        }
+
+        .aura-glow::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, #80E0D1, #5CC4B5, #80E0D1, #A0F0E3);
+            background-size: 400% 400%;
+            z-index: -1;
+            opacity: 0;
+            animation: auraGlowRotate 4s linear infinite;
+            transition: opacity 0.3s ease;
+        }
+
+        .aura-glow:hover::before {
+            opacity: 0.7;
+        }
+
+        .aura-glow::after {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, #80E0D1, #5CC4B5, #80E0D1, #A0F0E3);
+            background-size: 400% 400%;
+            z-index: -2;
+            filter: blur(20px);
+            opacity: 0;
+            animation: auraGlowRotate 4s linear infinite;
+            transition: opacity 0.3s ease;
+        }
+
+        .aura-glow:hover::after {
+            opacity: 0.4;
+        }
+
+        @keyframes auraGlowRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== АУРА ДЛЯ ЗАГОЛОВКА ===== */
+        .title-aura {
+            text-shadow:
+                0 0 20px rgba(128, 224, 209, 0.8),
+                0 0 40px rgba(128, 224, 209, 0.6),
+                0 0 60px rgba(128, 224, 209, 0.4),
+                0 0 80px rgba(128, 224, 209, 0.2);
+            animation: titleAuraPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titleAuraPulse {
+            0%, 100% {
+                text-shadow:
+                    0 0 20px rgba(128, 224, 209, 0.8),
+                    0 0 40px rgba(128, 224, 209, 0.6),
+                    0 0 60px rgba(128, 224, 209, 0.4),
+                    0 0 80px rgba(128, 224, 209, 0.2);
+            }
+            50% {
+                text-shadow:
+                    0 0 30px rgba(128, 224, 209, 1),
+                    0 0 60px rgba(128, 224, 209, 0.8),
+                    0 0 90px rgba(128, 224, 209, 0.6),
+                    0 0 120px rgba(128, 224, 209, 0.4);
+            }
+        }
+
+        /* ===== АУРА ДЛЯ КНОПОК ===== */
+        .btn-aura {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-aura::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .btn-aura:hover::before {
+            opacity: 1;
+            animation: btnAuraRotate 2s linear infinite;
+        }
+
+        @keyframes btnAuraRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== АУРА ДЛЯ РЕЗУЛЬТАТОВ ===== */
+        .results-aura {
+            box-shadow:
+                0 0 20px rgba(128, 224, 209, 0.3),
+                0 0 40px rgba(128, 224, 209, 0.2),
+                0 0 60px rgba(128, 224, 209, 0.1),
+                inset 0 0 20px rgba(128, 224, 209, 0.05);
+            animation: resultsAuraPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes resultsAuraPulse {
+            0%, 100% {
+                box-shadow:
+                    0 0 20px rgba(128, 224, 209, 0.3),
+                    0 0 40px rgba(128, 224, 209, 0.2),
+                    0 0 60px rgba(128, 224, 209, 0.1),
+                    inset 0 0 20px rgba(128, 224, 209, 0.05);
+            }
+            50% {
+                box-shadow:
+                    0 0 30px rgba(128, 224, 209, 0.5),
+                    0 0 60px rgba(128, 224, 209, 0.3),
+                    0 0 90px rgba(128, 224, 209, 0.15),
+                    inset 0 0 30px rgba(128, 224, 209, 0.08);
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 12px 28px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: inherit;
+            color: #80E0D1;
+            background: transparent;
+            border: 2px solid #80E0D1;
+            border-radius: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #80E0D1;
+            color: #081B2C;
+            transform: translateX(-4px);
+            box-shadow: 0 4px 16px rgba(128, 224, 209, 0.3);
+        }
+
+        h2.title-aura {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 40px;
+            color: #80E0D1;
+        }
+
+        /* ===== ФОРМА ГОЛОСОВАНИЯ ===== */
+        .poll-form {
+            background: #153344;
+            border-radius: 24px;
+            border: 1px solid #365665;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .poll-form h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: #1B3D50;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .option-label:hover {
+            border-color: #80E0D1;
+            transform: translateX(8px);
+        }
+
+        .option-label input[type="radio"] {
+            width: 24px;
+            height: 24px;
+            accent-color: #80E0D1;
+            cursor: pointer;
+        }
+
+        .option-label input[type="radio"]:checked + span {
+            color: #80E0D1;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            margin-top: 24px;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: 700;
+            font-family: inherit;
+            color: #081B2C;
+            background: #80E0D1;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #A0F0E3;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(128, 224, 209, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #365665;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ===== РЕЗУЛЬТАТЫ ===== */
+        .results {
+            background: #153344;
+            border-radius: 24px;
+            border: 1px solid #365665;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .results h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+            color: #80E0D1;
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .result-bar-bg {
+            width: 100%;
+            height: 32px;
+            background: #1B3D50;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .result-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #80E0D1, #5CC4B5);
+            border-radius: 16px;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #081B2C;
+            min-width: 0;
+        }
+
+        .total-votes {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 18px;
+            color: #D0E0E6;
+        }
+
+        /* ===== УВЕДОМЛЕНИЯ ===== */
+        .alert {
+            padding: 20px 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .alert-success {
+            background: rgba(128, 224, 209, 0.15);
+            border: 1px solid #80E0D1;
+            color: #80E0D1;
+        }
+
+        .alert-info {
+            background: rgba(54, 86, 101, 0.3);
+            border: 1px solid #365665;
+            color: #D0E0E6;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ===== ИНФОРМАЦИОННЫЙ БЛОК ===== */
+        .info-block {
+            background: #153344;
+            border-radius: 24px;
+            border: 1px solid #365665;
+            padding: 32px;
+            text-align: center;
+            font-size: 22px;
+            line-height: 36px;
+            color: #D0E0E6;
+        }
+
+        .info-block strong {
+            color: #80E0D1;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 600px) {
+            h2 {
+                font-size: 28px;
+            }
+
+            .poll-form, .results {
+                padding: 24px;
+            }
+
+            .option-label {
+                font-size: 18px;
+                padding: 16px;
+            }
+
+            .submit-btn {
+                font-size: 18px;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые ауры -->
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+    <div class="aura aura-4"></div>
+    <div class="aura aura-5"></div>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">← Назад</a>
+        <h2 class="title-aura">🗳️ Что востребованнее на Ямале</h2>
+
+        <!-- Уведомление если уже проголосовал -->
+        <div id="already-voted" class="alert alert-info hidden">
+            ✅ Вы уже голосовали! Спасибо за ваше мнение.
+        </div>
+
+        <!-- Форма голосования -->
+        <div id="poll-form" class="poll-form aura-glow">
+            <h3>Выберите один вариант:</h3>
+            <div class="options">
+                <label class="option-label aura-glow">
+                    <input type="radio" name="poll" value="leisure" required>
+                    <span>🎭 Досуг и развлечения</span>
+                </label>
+                <label class="option-label aura-glow">
+                    <input type="radio" name="poll" value="buildings">
+                    <span>🏗️ Строительство зданий</span>
+                </label>
+                <label class="option-label aura-glow">
+                    <input type="radio" name="poll" value="transport">
+                    <span>🚗 Автотранспорт</span>
+                </label>
+                <label class="option-label aura-glow">
+                    <input type="radio" name="poll" value="medicine">
+                    <span>🏥 Медицина</span>
+                </label>
+                <label class="option-label aura-glow">
+                    <input type="radio" name="poll" value="utilities">
+                    <span>🔥 ЖКХ и тепло</span>
+                </label>
+            </div>
+            <button type="button" class="submit-btn btn-aura" id="submit-btn">Отправить голос</button>
+        </div>
+
+        <!-- Результаты -->
+        <div id="results" class="results hidden results-aura">
+            <h3>📊 Результаты голосования</h3>
+            <div id="results-container"></div>
+            <div class="total-votes" id="total-votes"></div>
+        </div>
+
+        <!-- Информация -->
+        <div class="info-block aura-glow">
+            <p>Исходя из результатов <strong>власти смогут понять</strong>, куда направить ресурсы в первую очередь и построить там, где больше общество проголосовало.</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== Голосование: один человек — один голос =====
+
+        // Ключи для localStorage
+        const VOTE_KEY = 'yamal_poll_voted';
+        const RESULTS_KEY = 'yamal_poll_results';
+
+        // Варианты голосования
+        const OPTIONS = {
+            leisure:    { label: '🎭 Досуг и развлечения',    votes: 0 },
+            buildings:  { label: '🏗️ Строительство зданий',  votes: 0 },
+            transport:  { label: '🚗 Автотранспорт',          votes: 0 },
+            medicine:   { label: '🏥 Медицина',               votes: 0 },
+            utilities:  { label: '🔥 ЖКХ и тепло',            votes: 0 }
+        };
+
+        // Получаем отпечаток браузера (простая идентификация)
+        function getBrowserFingerprint() {
+            const data = [
+                navigator.userAgent,
+                navigator.language,
+                screen.width + 'x' + screen.height,
+                new Date().getTimezoneOffset(),
+                navigator.hardwareConcurrency || '',
+                navigator.deviceMemory ? navigator.deviceMemory + 'gb' : ''
+            ];
+            // Простая хеш-функция
+            let hash = 0;
+            const str = data.join('|');
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash; // Convert to 32bit integer
+            }
+            return 'yamal_' + Math.abs(hash).toString(36);
+        }
+
+        // Загружаем результаты из localStorage
+        function loadResults() {
+            const saved = localStorage.getItem(RESULTS_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                // Объединяем с дефолтными значениями (на случай новых опций)
+                for (const key in OPTIONS) {
+                    OPTIONS[key].votes = parsed[key] !== undefined ? parsed[key] : 0;
+                }
+            }
+            return OPTIONS;
+        }
+
+        // Сохраняем результаты
+        function saveResults() {
+            const data = {};
+            for (const key in OPTIONS) {
+                data[key] = OPTIONS[key].votes;
+            }
+            localStorage.setItem(RESULTS_KEY, JSON.stringify(data));
+        }
+
+        // Проверяем, голосовал ли пользователь
+        function hasVoted() {
+            const fingerprint = getBrowserFingerprint();
+            const votedData = localStorage.getItem(VOTE_KEY);
+            if (!votedData) return false;
+
+            const voted = JSON.parse(votedData);
+            return voted.fingerprint === fingerprint && voted.timestamp > Date.now() - (365 * 24 * 60 * 60 * 1000);
+        }
+
+        // Помечаем что пользователь проголосовал
+        function markAsVoted() {
+            const fingerprint = getBrowserFingerprint();
+            const data = {
+                fingerprint: fingerprint,
+                timestamp: Date.now()
+            };
+            localStorage.setItem(VOTE_KEY, JSON.stringify(data));
+        }
+
+        // Отображаем результаты
+        function displayResults() {
+            const resultsContainer = document.getElementById('results-container');
+            const totalVotesEl = document.getElementById('total-votes');
+            const resultsSection = document.getElementById('results');
+
+            let totalVotes = 0;
+            for (const key in OPTIONS) {
+                totalVotes += OPTIONS[key].votes;
+            }
+
+            if (totalVotes === 0) {
+                resultsContainer.innerHTML = '<p style="text-align:center; color:#D0E0E6;">Пока нет голосов. Будьте первым!</p>';
+                totalVotesEl.textContent = '';
+                resultsSection.classList.remove('hidden');
+                return;
+            }
+
+            let html = '';
+            for (const key in OPTIONS) {
+                const option = OPTIONS[key];
+                const percentage = totalVotes > 0 ? ((option.votes / totalVotes) * 100).toFixed(1) : 0;
+                html += `
+                    <div class="result-item">
+                        <div class="result-header">
+                            <span>${option.label}</span>
+                            <span></span>
+                        </div>
+                        <div class="result-bar-bg">
+                            <div class="result-bar" style="width: ${percentage}%">
+                                ${percentage >= 10 ? percentage + '%' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            resultsContainer.innerHTML = html;
+            resultsSection.classList.remove('hidden');
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadResults();
+            const submitBtn = document.getElementById('submit-btn');
+            const form = document.getElementById('poll-form');
+            const alreadyVotedAlert = document.getElementById('already-voted');
+
+            // Если уже голосовал — показываем уведомление и результаты
+            if (hasVoted()) {
+                form.classList.add('hidden');
+                alreadyVotedAlert.classList.remove('hidden');
+                displayResults();
+                return;
+            }
+
+            // Отправка голоса
+            submitBtn.addEventListener('click', function() {
+                const selected = document.querySelector('input[name="poll"]:checked');
+
+                if (!selected) {
+                    alert('Пожалуйста, выберите один вариант!');
+                    return;
+                }
+
+                // Записываем голос
+                const choice = selected.value;
+                OPTIONS[choice].votes++;
+                saveResults();
+
+                // Помечаем что пользователь проголосовал
+                markAsVoted();
+
+                // Скрываем форму, показываем результаты
+                form.classList.add('hidden');
+                alreadyVotedAlert.textContent = '✅ Ваш голос принят! Спасибо за ваше мнение.';
+                alreadyVotedAlert.classList.remove('hidden');
+
+                // Показываем обновлённые результаты
+                displayResults();
+            });
+
+            // Показываем текущие результаты
+            displayResults();
+        });
+    </script>
+</body>
+</html>
